@@ -1,0 +1,13 @@
+flowchart LR
+  accTitle: Release pipeline
+  accDescr: A tag runs the tests, builds every target, signs the artifacts and writes the checksums; publishing uploads them to the registry, which announces the release.
+  %% icon tag=tag test=check build=terminal sign=shield sums=file pub=download reg=store note=alert
+  tag["tag<br>v1.4.0"]:::ext
+  test["tests<br>unit, race, e2e"]
+  build["build<br>5 targets"]
+  sign["sign<br>cosign"]
+  sums["checksums<br>SHA256SUMS"]
+  pub["publish"]:::subject
+  reg[("registry<br>images, archives")]
+  note["release notes"]:::ext
+  tag --> test --> build --> sign --> sums --> pub --> reg ==> note

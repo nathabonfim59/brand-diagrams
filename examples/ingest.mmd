@@ -1,0 +1,18 @@
+flowchart TD
+  accTitle: Event ingest
+  accDescr: Collectors post batches, which are validated and appended to the write-ahead log. The log acknowledges the batch and feeds live subscribers; flushed segments become columnar files in object storage, listed by the catalog.
+  %% icon col=agent val=filter wal=logs ack=check live=live seg=file obj=store cat=catalog
+  col["collectors<br>HTTP batches"]:::ext
+  val["validate<br>size, schema"]
+  wal["write-ahead log<br>per tenant"]:::subject
+  ack["202"]:::ext
+  live["live subscribers"]:::ext
+  seg["segments<br>columnar files"]
+  obj[("object storage")]
+  cat["catalog<br>file list"]
+  col --> val --> wal
+  wal -->|fsync| ack
+  wal -.-> live
+  wal -->|every 10 s| seg
+  seg --> obj
+  obj ==> cat

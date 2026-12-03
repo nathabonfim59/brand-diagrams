@@ -1,0 +1,15 @@
+flowchart LR
+  accTitle: The diagram language
+  accDescr: A filled tile is a component, the accent tile is what the diagram is about, an outline is outside the system, a tile with log lines is a store, and a frame groups what runs together. A solid line is the path, a dotted line a side path, the result line the outcome.
+  %% icon ext=agent comp=node subj=stream store=store res=check
+  ext["outside<br>a client, an agent"]:::ext
+  subgraph grp [a group]
+    comp["component<br>a role or a step"]
+    subj["subject<br>what this is about"]:::subject
+  end
+  store[("store<br>objects, rows")]
+  res["result"]:::ext
+  ext -->|label| comp
+  comp --> subj
+  subj -.->|side path| store
+  subj ==> res

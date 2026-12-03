@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>brand-diagrams</title>
+<meta name="description" content="Mermaid flowcharts drawn as accessible, on-brand SVG at build time. Swap the palette and the elements live.">
+<link rel="icon" href="favicon.svg">
+<meta name="theme-color" content="#f6f5ef">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>brand-diagrams</a>
+    <nav>
+      <a href="#playground">Playground</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#use">Use it</a>
+      <a href="https://github.com/nathabonfim59/brand-diagrams">GitHub</a>
+    </nav>
+  </div>
+  <div class="wrap hero">
+    <h1>Mermaid flowcharts, drawn in your brand at build time</h1>
+    <p>Write a <code>```mermaid</code> block. brand-diagrams lays it out, measures every label in your fonts and draws an accessible SVG: tiles with icons, one accent subject, stores that carry log lines, thick round-capped lines. No browser, no AI: the same source and theme always give the same bytes. Change the palette and the elements below; every diagram on this page redraws.</p>
+  </div>
+</header>
+
+<main>
+<section id="playground" class="wrap play">
+  <aside class="controls" aria-label="Theme">
+    <h2>Palette</h2>
+    <div id="palettes" class="chips" role="radiogroup" aria-label="Palette"></div>
+    <div class="modes" role="tablist" aria-label="Colors for">
+      <button role="tab" id="tab-light" aria-selected="true" data-mode="light">Light colors</button>
+      <button role="tab" id="tab-dark" aria-selected="false" data-mode="dark">Dark colors</button>
+    </div>
+    <div id="colors" class="colors"></div>
+
+    <h2>Elements</h2>
+    <div id="sliders" class="sliders"></div>
+    <label class="check"><input type="checkbox" id="opt-icons" checked> Icons</label>
+    <label class="check"><input type="checkbox" id="opt-caption" checked> Captions</label>
+    <label class="field">Side path
+      <select id="opt-dash">
+        <option value="0.1 6">dots</option>
+        <option value="7 6">dashes</option>
+        <option value="2 4">fine</option>
+      </select>
+    </label>
+    <div class="actions">
+      <button id="copy-theme" class="primary">Copy theme code</button>
+      <button id="reset">Reset</button>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <div class="stagebar">
+      <div id="examples" class="tabs" role="tablist" aria-label="Example"></div>
+      <div class="view" role="group" aria-label="Show">
+        <button data-view="both" aria-pressed="true">Both</button>
+        <button data-view="light" aria-pressed="false">Light</button>
+        <button data-view="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+    <div id="preview" class="preview both" aria-live="polite"></div>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div class="editor">
+      <div class="edhead"><label for="source">Source</label><button id="copy-svg">Copy SVG</button></div>
+      <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="band">
+  <div class="wrap">
+    <h2 class="sec">Every example in this theme</h2>
+    <div id="grid" class="grid"></div>
+  </div>
+</section>
+
+<section id="use" class="band">
+  <div class="wrap use">
+    <div>
+      <h2 class="sec">Use it</h2>
+      <p>Install from GitHub, then add the plugin to markdown-it or VitePress. Load the theme's fonts on your site (Outfit and Red Hat Mono by default, both under the OFL in <code>fonts/</code>).</p>
+<pre><code>npm i -D github:nathabonfim59/brand-diagrams#v0.1.0</code></pre>
+<pre><code>// .vitepress/config.mts
+import { brandDiagrams } from 'brand-diagrams/markdown-it'
+import { createTheme } from 'brand-diagrams'
+
+const theme = createTheme({ palette: 'tide' })
+export default {
+  markdown: { config: (md) =&gt; md.use(brandDiagrams, { theme }) },
+}</code></pre>
+    </div>
+    <div>
+      <h2 class="sec">Write a diagram</h2>
+<pre><code>```mermaid
+flowchart LR
+  accTitle: Release pipeline
+  accDescr: A tag runs the tests, the build signs
+    the artifacts, publishing uploads them.
+  %% icon tag=tag test=check pub=download
+  tag["tag&lt;br&gt;v1.4.0"]:::ext
+  test["tests"]
+  pub["publish"]:::subject
+  tag --&gt; test ==&gt; pub
+```</code></pre>
+      <p><code>accTitle</code> and <code>accDescr</code> are required: they become the SVG's title and description and the caption. <code>:::subject</code> takes the accent, <code>:::ext</code> is outside the system, a <code>[(cylinder)]</code> is a store, <code>==&gt;</code> is the result path and <code>-.-&gt;</code> a side path. The <code>%% icon</code> line is a comment, so GitHub still renders the block with Mermaid.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p>MIT. Fonts: Outfit and Red Hat Mono, SIL Open Font License. Parsing by beautiful-mermaid, layout by ELK.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

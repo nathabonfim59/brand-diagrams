@@ -1,0 +1,13 @@
+flowchart LR
+  accTitle: How a search finds its files
+  accDescr: The query is parsed into a plan. The catalog lists the files in the time range, summaries drop files whose labels cannot match, and bloom filters drop files without the search term; the engine scans what is left and returns rows.
+  %% icon q=search parse=code plan=table cat=catalog sum=tag bloom=filter scan=query out=table
+  q["query"]:::ext
+  parse["parser"]
+  plan["plan"]
+  cat[("catalog<br>files in range")]
+  sum["summaries<br>drop by label"]
+  bloom["bloom filters<br>drop by term"]
+  scan["scan<br>columnar read"]:::subject
+  out["rows"]:::ext
+  q --> parse --> plan --> cat --> sum --> bloom --> scan ==> out

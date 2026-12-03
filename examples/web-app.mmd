@@ -1,0 +1,17 @@
+flowchart LR
+  accTitle: A web app with a job queue
+  accDescr: Browsers reach the API through the CDN. The API answers from the cache or the database and puts slow work on the queue, where workers pick it up and write their results back to the database.
+  %% icon browser=agent cdn=external api=code cache=retention db=store queue=stream worker=settings
+  browser["browser"]:::ext
+  cdn["CDN<br>static files"]
+  api["API<br>HTTP, JSON"]:::subject
+  cache["cache<br>60 s"]
+  db[("database<br>Postgres")]
+  queue["queue<br>jobs"]
+  worker["workers<br>x 4"]
+  browser --> cdn --> api
+  api -.->|hit| cache
+  api --> db
+  api -->|slow work| queue
+  queue --> worker
+  worker ==> db

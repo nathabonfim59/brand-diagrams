@@ -1,0 +1,22 @@
+flowchart LR
+  accTitle: Three roles, one storage
+  accDescr: Agents send to the writer. The writer and the compactor write the object store and the catalog; the reader reads both, gets fresh entries straight from the writer, and answers dashboards.
+  %% icon agents=agent writer=ingest compactor=compact reader=query store=store catalog=catalog dash=dashboard
+  agents["agents"]:::ext
+  writer["writer<br>WAL, memtable"]:::subject
+  compactor["compactor"]
+  reader["reader"]
+  subgraph shared [shared storage]
+    store[("object store<br>files + indexes")]
+    catalog[("catalog<br>file list")]
+  end
+  dash["dashboards"]:::ext
+  agents --> writer
+  writer -.->|live| reader
+  writer --> store
+  writer --> catalog
+  compactor --> store
+  compactor --> catalog
+  store --> reader
+  catalog --> reader
+  reader ==> dash
