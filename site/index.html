@@ -84,14 +84,16 @@
     <div>
       <h2 class="sec">Use it</h2>
       <p>Install from GitHub, then add the plugin to markdown-it or VitePress. Load the theme's fonts on your site (Outfit and Red Hat Mono by default, both under the OFL in <code>fonts/</code>).</p>
-<pre><code>npm i -D github:nathabonfim59/brand-diagrams#v0.1.0</code></pre>
+<pre><code>npm i -D github:nathabonfim59/brand-diagrams#v0.2.0</code></pre>
 <pre><code>// .vitepress/config.mts
 import { brandDiagrams } from 'brand-diagrams/markdown-it'
-import { createTheme } from 'brand-diagrams'
+import { createTheme, themeCss } from 'brand-diagrams'
 
 const theme = createTheme({ palette: 'tide' })
 export default {
-  markdown: { config: (md) =&gt; md.use(brandDiagrams, { theme }) },
+  head: [['style', {}, themeCss(theme)]],
+  markdown: { config: (md) =&gt;
+    md.use(brandDiagrams, { theme, styles: 'external' }) },
 }</code></pre>
     </div>
     <div>

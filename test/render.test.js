@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import MarkdownIt from 'markdown-it'
-import { render, figure, createTheme, palettes, colorKeys, tiles, DiagramError, brandDiagrams } from '../src/index.js'
+import { render, figure, createTheme, palettes, colorKeys, tiles, DiagramError, brandDiagrams, themeCss, themeClass } from '../src/index.js'
 
 const examples = new URL('../examples/', import.meta.url)
 const read = (f) => readFileSync(new URL(f, examples), 'utf8')
@@ -72,4 +72,17 @@ test('the markdown-it plugin renders mermaid fences and leaves others', () => {
   assert.match(html, /<figure class="bd-figure"/)
   assert.match(html, /<pre><code class="language-js">x/)
   assert.throws(() => md.render('```mermaid\nflowchart LR\n a --> b\n```\n', { relativePath: 'p.md' }), /diagram at p\.md:1: missing accTitle/)
+})
+
+test('external styles: no <style> in the SVG, one stylesheet per theme scoped by its class', () => {
+  const inline = render(small, tiles), ext = render(small, tiles, { styles: 'external' })
+  assert.match(inline.svg, /<style>/)
+  assert.doesNotMatch(ext.svg, /<style>/)
+  const cls = themeClass(tiles)
+  assert.match(ext.svg, new RegExp(`class="bd ${cls} bd-[0-9a-f]{8}"`))
+  assert.ok(themeCss(tiles).startsWith(`.${cls}{--bg:`))
+  assert.match(themeCss(tiles), new RegExp(`\\.dark \\.${cls}\\{--bg:`))
+  assert.notEqual(themeClass(createTheme({ palette: 'tide' })), cls)
+  const md = new MarkdownIt().use(brandDiagrams, { theme: tiles, styles: 'external' })
+  assert.doesNotMatch(md.render('```mermaid\n' + small + '\n```\n'), /<style>/)
 })
